@@ -1,0 +1,15 @@
+{
+ "name": "GKSilver",
+ "short_name": "GKSilver",
+ "start_url": "app.html#/splash",
+ "display": "standalone",
+ "background_color": "#48101F",
+ "theme_color": "#7A1F3D",
+ "icons": [
+  {
+   "src": "assets/icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}

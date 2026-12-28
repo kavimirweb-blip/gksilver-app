@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GKSilver app prototype</title><style>
+body{margin:0;background:#efe9eb;font:15px/1.5 system-ui,sans-serif;color:#1d2233;display:flex;gap:48px;justify-content:center;align-items:center;min-height:100vh}
+.phone{width:390px;height:844px;border:11px solid #15121a;border-radius:54px;overflow:hidden;position:relative;background:#fff;box-shadow:0 30px 70px -20px rgba(40,10,25,.5)}
+.phone:before{content:'';position:absolute;top:9px;left:50%;transform:translateX(-50%);width:104px;height:28px;border-radius:20px;background:#000;z-index:2}
+iframe{width:100%;height:100%;border:0}
+aside{width:280px}h1{font:400 30px Georgia,serif;margin:0 0 6px;color:#7A1F3D}button,a.l{display:block;width:100%;text-align:left;border:1px solid #ddd3d7;background:#fff;border-radius:10px;padding:8px 12px;margin-top:6px;cursor:pointer;font:inherit;color:inherit;text-decoration:none;box-sizing:border-box}
+@media(max-height:900px){.phone{zoom:.82}}@media(max-width:760px){body{display:block;padding:20px}.phone{margin:0 auto;zoom:.8}aside{width:auto}}</style></head><body>
+<script>if(innerWidth<=760)location.replace('app.html#/splash')</script><div class="phone"><iframe id="f" src="app.html?frame=1#/splash" title="GKSilver app"></iframe></div>
+<aside><h1>GKSilver app</h1><p>Tap inside the phone, or jump to a screen.</p><div id="j"></div><a class="l" href="admin/">Admin panel</a></aside>
+<script>[["Start","splash"],["Welcome","welcome/0"],["Sign in","login"],["Home","home"],["Categories","cats"],["Product","p/halo-stud-earrings"],["Bag","bag"],["Checkout","co/1"],["Gift Store","gifts"],["Account","account"]].forEach(([t,h])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>document.getElementById('f').src='app.html?frame=1&n='+Date.now()+'#/'+h;document.getElementById('j').appendChild(b)})</script></body></html>
