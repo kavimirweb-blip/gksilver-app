@@ -10,8 +10,8 @@
 
   function login() {
     const s = GK.settings();
-    $('#root').innerHTML = `<div class="login"><form id="lf"><h1>GKSilver</h1><p>Admin panel (demo)</p><div class="demo">Demo login: <b>${esc(s.adminUser)}</b> / <b>${esc(s.adminPass)}</b></div><div class="fld"><label for="u">Email</label><input id="u" value="${esc(s.adminUser)}" autocomplete="username"></div><div class="fld"><label for="p">Password</label><input id="p" type="password" value="" autocomplete="current-password"></div><div id="le" style="color:var(--bad);font-size:13px;min-height:20px"></div><button class="btn" style="width:100%">Sign in</button></form></div>`;
-    $('#lf').onsubmit = e => { e.preventDefault(); if ($('#u').value.trim() === s.adminUser && $('#p').value === s.adminPass) { sessionStorage.setItem('gk_admin', '1'); shell(); } else $('#le').textContent = 'Email or password is incorrect.'; };
+    $('#root').innerHTML = `<div class="login"><form id="lf"><h1>GKSilver</h1><p>Admin panel (demo)</p><div class="demo">Demo: type anything in both boxes to open.</div><div class="fld"><label for="u">Email</label><input id="u" value="${esc(s.adminUser)}" autocomplete="username"></div><div class="fld"><label for="p">Password</label><input id="p" type="password" value="" autocomplete="current-password"></div><div id="le" style="color:var(--bad);font-size:13px;min-height:20px"></div><button class="btn" style="width:100%">Sign in</button></form></div>`;
+    $('#lf').onsubmit = e => { e.preventDefault(); if ($('#u').value.trim() && $('#p').value.trim()) { sessionStorage.setItem('gk_admin', '1'); shell(); } else $('#le').textContent = 'Type something in both boxes.'; };
   }
   function shell() {
     const os = GK.orders(), nw = os.filter(o => o.status === 'New').length;
